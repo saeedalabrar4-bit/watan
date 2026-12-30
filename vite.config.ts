@@ -8,6 +8,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: "next/image",
+        replacement: path.resolve(__dirname, "./next-image.tsx"),
+      },
+      {
         find: /^@\/lib\/citizenship\/(.*)$/,
         replacement: path.resolve(__dirname, "./$1"),
       },
