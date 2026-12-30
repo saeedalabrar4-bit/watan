@@ -1,4 +1,4 @@
-tsx
+
 import { ChevronLeft } from 'lucide-react'
 import { formatDelta, formatNumber, formatPercent, type DimensionSummary } from '@/lib/citizenship/aggregate'
 import type { DimensionKey } from '@/lib/citizenship/dimensions'
