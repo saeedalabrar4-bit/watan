@@ -1,4 +1,4 @@
-ts
+
 export type DimensionKey =
   | 'national'
   | 'religious'
