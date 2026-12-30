@@ -1,4 +1,4 @@
-ts
+
 import { programsOf, type SchoolRecord } from './data'
 import {
   ALL_GOVERNORATES,
