@@ -1,4 +1,4 @@
-import Image from 'next/image'import moeLogo from "./moe-ministry logo.png";
+import Image from 'next/image src={new URL("./moe-ministry logo.png", import.meta.url).href}
 import { FileDown, FileSpreadsheet, Loader2, Minimize2, MonitorPlay, PencilLine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
