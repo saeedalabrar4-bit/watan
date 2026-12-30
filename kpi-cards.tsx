@@ -1,4 +1,4 @@
-tsx
+
 import { Award, CalendarCheck2, Gauge, GraduationCap, School } from 'lucide-react'
 import { formatDelta, formatNumber, formatPercent, type Summary } from '@/lib/citizenship/aggregate'
 
