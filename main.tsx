@@ -26,7 +26,7 @@ class ErrorBoundary extends React.Component<
 > {
   constructor(props: any) {
     super(props);
-src={`${import.meta.env.BASE_URL}moe-logo.png`}
+ this.state = { error: null };
   }
   static getDerivedStateFromError(err: any) {
     return { error: String(err?.stack || err?.message || err) };
