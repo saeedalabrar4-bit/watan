@@ -12,6 +12,14 @@ export default defineConfig({
         replacement: path.resolve(__dirname, "./next-image.tsx"),
       },
       {
+        find: /^@\/components\/ui\/.*$/,
+        replacement: path.resolve(__dirname, "./ui-fallback.tsx"),
+      },
+      {
+        find: /^@\/lib\/utils$/,
+        replacement: path.resolve(__dirname, "./ui-fallback.tsx"),
+      },
+      {
         find: /^@\/lib\/citizenship\/(.*)$/,
         replacement: path.resolve(__dirname, "./$1"),
       },
