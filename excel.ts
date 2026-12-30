@@ -1,4 +1,4 @@
-ts
+
 import { emptyDims, recordId, type DimensionValues, type SchoolRecord } from './data'
 import { CHANNELS, DIMENSIONS, SEMESTER_1, SEMESTER_2, SEMESTER_COMPARE, type Dimension } from './dimensions'
 
