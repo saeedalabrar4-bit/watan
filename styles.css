@@ -33,12 +33,11 @@ body {
   padding: 18px;
 }
 
-/* إخفاء حقل اختيار الملف الافتراضي لأنه مربوط بزر التغذية */
 input[type="file"] {
   display: none !important;
 }
 
-/* شريط الترويسة والاستيراد العلوي */
+/* الترويسة وشريط الاستيراد */
 header {
   background: linear-gradient(135deg, #ffffff 0%, #f1f6fc 100%);
   border: 1px solid var(--border);
@@ -67,7 +66,6 @@ header img {
   object-fit: contain;
 }
 
-/* أزرار الترويسة والاستيراد بألوان مميزة لكل إجراء */
 button {
   display: inline-flex;
   align-items: center;
@@ -111,16 +109,30 @@ header button:nth-of-type(3) {
   border: 1px solid #99f6e4;
 }
 
-/* ضبط مقاس جميع الأيقونات الصغيرة ومنع تضخّم سهم التصدير */
-svg {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px;
-  max-height: 18px;
+/* الأيقونات الصغيرة فقط (دون تصغير الرسوم البيانية أو حلقات النسب) */
+button > svg,
+header svg,
+label svg {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
-/* الأقسام الرئيسية */
+/* إعادة الرسوم البيانية (الرادار والأعمدة) لحجمها الكامل الواضح */
+svg.recharts-surface,
+section svg[viewBox*="0 0 3"],
+section svg[viewBox*="0 0 4"],
+section svg[viewBox*="0 0 5"],
+section svg[viewBox*="0 0 6"],
+section svg[viewBox*="0 0 7"],
+section svg[viewBox*="0 0 8"] {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 280px !important;
+  max-width: 100% !important;
+  max-height: none !important;
+}
+
 section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -130,21 +142,66 @@ section {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
-/* وضع أرقام المؤشرات العامة في مربعات بيضاء واضحة بإطار خفيف */
-section > div > div {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-right: 4px solid var(--primary);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
+/* صف بطاقات المؤشرات العامة (إجمالي المدارس المفعّلة وبقية الأرقام الخمسة) */
+div:has(> div:nth-child(5)):not(:has(button)) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+  gap: 14px !important;
+  margin-bottom: 16px;
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-top: 4px solid var(--primary) !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div:nth-child(2) {
+  border-top-color: var(--accent) !important;
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div:nth-child(3) {
+  border-top-color: #2563eb !important;
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div:nth-child(4) {
+  border-top-color: #7c3aed !important;
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div:nth-child(5) {
+  border-top-color: #d97706 !important;
+}
+
+/* إبراز الأيقونة داخل مربع أنيق في بطاقات المؤشرات */
+div:has(> div:nth-child(5)):not(:has(button)) > div svg {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 8px;
+  border-radius: 10px;
+  background: #eef5fc;
+  color: var(--primary);
+}
+
+/* تكبير وتوضيح الأرقام الرئيسية داخل بطاقات المؤشرات */
+div:has(> div:nth-child(5)):not(:has(button)) > div > div:nth-of-type(2),
+div:has(> div:nth-child(5)):not(:has(button)) > div p:nth-of-type(2) {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: var(--primary) !important;
+  line-height: 1.2;
 }
 
 /* شبكة بطاقات الأبعاد التسعة (3 أعمدة × 3 صفوف) */
 section div:has(> button:nth-child(4)) {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 14px !important;
+  gap: 16px !important;
   width: 100%;
   border: none !important;
   padding: 0 !important;
@@ -163,22 +220,24 @@ section div:has(> button:nth-child(4)) {
   }
 }
 
-/* بطاقة كل بُعد داخل الشبكة */
+/* بطاقة كل بُعد داخل الأبعاد التسعة */
 section div:has(> button:nth-child(4)) > button {
   background: #ffffff !important;
   color: var(--text) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 14px !important;
-  padding: 16px !important;
+  border-radius: 16px !important;
+  padding: 18px 16px !important;
   margin: 0 !important;
   width: 100% !important;
-  min-height: 185px;
+  min-height: 215px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
 }
 
 section div:has(> button:nth-child(4)) > button:hover {
@@ -187,20 +246,26 @@ section div:has(> button:nth-child(4)) > button:hover {
   transform: translateY(-2px);
 }
 
-/* السماح لحلقات النسبة المئوية داخل بطاقات الأبعاد التسعة فقط بالحجم الدائري الكامل */
+/* تكبير حلقة نسبة التفعيل وإبراز الرقم بداخلها بوضوح */
 section div:has(> button:nth-child(4)) > button svg {
-  width: 72px !important;
-  height: 72px !important;
-  max-width: 72px !important;
-  max-height: 72px !important;
+  width: 88px !important;
+  height: 88px !important;
+  max-width: 88px !important;
+  max-height: 88px !important;
 }
 
-/* إبقاء السهم الصغير أسفل بطاقة البُعد بحجمه الطبيعي */
+section div:has(> button:nth-child(4)) > button span,
+section div:has(> button:nth-child(4)) > button strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
 section div:has(> button:nth-child(4)) > button > svg:last-child {
-  width: 16px !important;
-  height: 16px !important;
-  max-width: 16px !important;
-  max-height: 16px !important;
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
   color: var(--primary);
 }
 
@@ -229,7 +294,6 @@ label {
   color: var(--muted);
 }
 
-/* الجداول */
 table {
   width: 100%;
   border-collapse: collapse;
