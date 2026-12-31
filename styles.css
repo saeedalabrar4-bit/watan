@@ -220,55 +220,133 @@ section div:has(> button:nth-child(4)) {
   }
 }
 
-/* بطاقة كل بُعد داخل الأبعاد التسعة */
+/* بطاقة كل بُعد بتخطيط أفقي مطابق للتصميم المرجعي */
 section div:has(> button:nth-child(4)) > button {
   background: #ffffff !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  padding: 18px 16px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 4px solid var(--primary) !important;
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
   margin: 0 !important;
   width: 100% !important;
-  min-height: 215px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  text-align: center;
-  font-size: 14px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  min-height: 118px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  text-align: right !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  position: relative;
 }
 
 section div:has(> button:nth-child(4)) > button:hover {
-  background: #f8fafc !important;
-  border-color: var(--primary) !important;
+  background: #fafcff !important;
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07) !important;
 }
 
-/* تكبير حلقة نسبة التفعيل وإبراز الرقم بداخلها بوضوح */
-section div:has(> button:nth-child(4)) > button svg {
-  width: 88px !important;
-  height: 88px !important;
-  max-width: 88px !important;
-  max-height: 88px !important;
+/* ألوان الشريط العلوي المميزة لكل بُعد من الأبعاد التسعة */
+section div:has(> button:nth-child(4)) > button:nth-child(1) { border-top-color: #1e3a8a !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(2) { border-top-color: #be123c !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(3) { border-top-color: #0d9488 !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(4) { border-top-color: #7c3aed !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(5) { border-top-color: #16a34a !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(6) { border-top-color: #0284c7 !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(7) { border-top-color: #ea580c !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(8) { border-top-color: #65a30d !important; }
+section div:has(> button:nth-child(4)) > button:nth-child(9) { border-top-color: #9333ea !important; }
+
+/* تثبيت حاوية الحلقة الدائرية حتى يتوسط الرقم والكلمة داخلها دون تراكب */
+section div:has(> button:nth-child(4)) > button > div:first-child {
+  position: relative !important;
+  width: 78px !important;
+  height: 78px !important;
+  min-width: 78px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
 }
 
-section div:has(> button:nth-child(4)) > button span,
-section div:has(> button:nth-child(4)) > button strong {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text);
+section div:has(> button:nth-child(4)) > button svg:not(:last-child) {
+  width: 78px !important;
+  height: 78px !important;
+  max-width: 78px !important;
+  max-height: 78px !important;
 }
 
+/* توسيط رقم النسبة وكلمة التفعيل داخل الدائرة تمامًا */
+section div:has(> button:nth-child(4)) > button > div:first-child > div,
+section div:has(> button:nth-child(4)) > button > div:first-child > span {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.15 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  pointer-events: none;
+}
+
+/* تمدد الجزء الأوسط (اسم البُعد ومربعا المدارس المطبقة والبرامج المنفذة) */
+section div:has(> button:nth-child(4)) > button > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* وضع المدارس المطبقة والبرامج المنفذة في مربعين رماديين فاتحين جنبًا إلى جنب */
+section div:has(> button:nth-child(4)) > button > div:nth-child(2) > div:last-child {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+section div:has(> button:nth-child(4)) > button > div:nth-child(2) > div:last-child > div {
+  background: #f8fafc !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 8px !important;
+  padding: 6px 8px !important;
+  text-align: right !important;
+  font-size: 11.5px !important;
+  color: #64748b !important;
+}
+
+section div:has(> button:nth-child(4)) > button > div:nth-child(2) > div:last-child > div strong,
+section div:has(> button:nth-child(4)) > button > div:nth-child(2) > div:last-child > div span:last-child {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-top: 2px;
+}
+
+/* تصغير السهم الجانبي الأيسر (<) ليظهر بحجم أنيق مثل الصورة الثانية */
 section div:has(> button:nth-child(4)) > button > svg:last-child {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-  color: var(--primary);
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  color: #94a3b8 !important;
+  flex-shrink: 0 !important;
 }
-
 /* قوائم التصفية والحقول */
 select,
 input[type="text"],
