@@ -1,2 +1,79 @@
-html, body { direction: rtl; background: #f4f7fb; color: #0f172a; font-family: "Cairo", Tahoma, Arial, sans-serif; margin: 0; }
-input[type="file"] { display: none; }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  direction: rtl;
+  background: #f4f7fb;
+  color: #0f172a;
+  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* صف بطاقات المؤشرات الخمسة في مربعات بيضاء جنبًا إلى جنب */
+div:has(> div:nth-child(5)):not(:has(button)) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+div:has(> div:nth-child(5)):not(:has(button)) > div {
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  border-top: 3px solid #0f4c81;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* شبكة بطاقات الأبعاد التسعة: 3 أعمدة × 3 صفوف بدل صف واحد ضيق */
+div:has(> button:nth-child(9)) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 12px;
+}
+
+div:has(> button:nth-child(9)) > button {
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+  padding: 14px;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+div:has(> button:nth-child(9)) > button:hover {
+  border-color: #0f4c81;
+  background: #f8fafc;
+}
+
+@media (max-width: 960px) {
+  div:has(> div:nth-child(5)):not(:has(button)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  div:has(> button:nth-child(9)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  div:has(> div:nth-child(5)):not(:has(button)),
+  div:has(> button:nth-child(9)) {
+    grid-template-columns: 1fr !important;
+  }
+}
