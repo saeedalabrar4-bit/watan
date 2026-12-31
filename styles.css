@@ -97,3 +97,39 @@ article,
   margin-bottom: 14px;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
+/* إخفاء شريط اختيار الملف الافتراضي لأنه مربوط بزر التغذية */
+input[type="file"] {
+  display: none;
+}
+
+/* تنسيق أزرار الشريط العلوي بمسافات واضحة */
+header button {
+  margin-inline-start: 6px;
+  margin-top: 6px;
+}
+
+/* منع تداخل الإطارات الداخلية داخل البطاقة الواحدة */
+section section,
+article article,
+[class*="rounded"] [class*="rounded"] {
+  box-shadow: none;
+  margin-bottom: 6px;
+}
+
+/* ترتيب عناصر التصفية أفقيًا بدل العمودي */
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-end: 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* جعل البطاقات الإحصائية في شبكة مرنة جنبًا إلى جنب */
+main,
+#root > div {
+  display: grid;
+  gap: 14px;
+}
