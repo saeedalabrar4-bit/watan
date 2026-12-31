@@ -1,3 +1,17 @@
+:root {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #0f2f57;
+  --primary-hover: #0a2240;
+  --accent-bg: #eef5ff;
+  --accent-border: #bfdbfe;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,15 +19,16 @@
 html,
 body {
   direction: rtl;
-  background: #f4f7fb;
-  color: #0f172a;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
   margin: 0;
   padding: 0;
+  line-height: 1.5;
 }
 
 #root {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -22,58 +37,171 @@ input[type="file"] {
   display: none;
 }
 
-/* صف بطاقات المؤشرات الخمسة في مربعات بيضاء جنبًا إلى جنب */
+/* 1. الترويسة العلوية وأزرار التغذية والاستيراد */
+header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+header img {
+  height: 58px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin: 2px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+header button:hover {
+  background: var(--surface-soft);
+  border-color: var(--primary);
+}
+
+header button:first-of-type {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+header button:first-of-type:hover {
+  background: var(--primary-hover);
+}
+
+/* 2. شريط التصفية الرباعي في صف أفقي واحد */
+div:has(> select),
+section:has(select) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+select {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  min-width: 185px;
+  cursor: pointer;
+}
+
+/* 3. صف بطاقات المؤشرات الخمس في مربعات بيضاء متساوية العرض */
 div:has(> div:nth-child(5)):not(:has(button)) {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin: 16px 0;
+  gap: 14px;
+  margin: 16px 0 20px;
 }
 
 div:has(> div:nth-child(5)):not(:has(button)) > div {
-  background: #ffffff;
-  border: 1px solid #dbe3ee;
-  border-top: 3px solid #0f4c81;
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
-/* شبكة بطاقات الأبعاد التسعة: 3 أعمدة × 3 صفوف بدل صف واحد ضيق */
+/* تمييز البطاقة الخامسة (أعلى بُعد تفعيلًا) بخلفية زرقاء هادئة */
+div:has(> div:nth-child(5)):not(:has(button)) > div:nth-child(5) {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+/* 4. شبكة بطاقات الأبعاد التسعة (3 أعمدة × 3 صفوف) */
 div:has(> button:nth-child(9)) {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 14px !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 12px;
 }
 
 div:has(> button:nth-child(9)) > button {
-  background: #ffffff;
-  border: 1px solid #dbe3ee;
-  border-radius: 14px;
-  padding: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-top: 4px solid #1e3a8a;
+  border-radius: 16px;
+  padding: 16px;
   width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: right;
+  font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 div:has(> button:nth-child(9)) > button:hover {
-  border-color: #0f4c81;
-  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
-@media (max-width: 960px) {
+/* ألوان الشريط العلوي لكل بُعد من الأبعاد التسعة */
+div:has(> button:nth-child(9)) > button:nth-child(1) { border-top-color: #1e3a8a; }
+div:has(> button:nth-child(9)) > button:nth-child(2) { border-top-color: #be123c; }
+div:has(> button:nth-child(9)) > button:nth-child(3) { border-top-color: #0d9488; }
+div:has(> button:nth-child(9)) > button:nth-child(4) { border-top-color: #7c3aed; }
+div:has(> button:nth-child(9)) > button:nth-child(5) { border-top-color: #16a34a; }
+div:has(> button:nth-child(9)) > button:nth-child(6) { border-top-color: #0284c7; }
+div:has(> button:nth-child(9)) > button:nth-child(7) { border-top-color: #ea580c; }
+div:has(> button:nth-child(9)) > button:nth-child(8) { border-top-color: #65a30d; }
+div:has(> button:nth-child(9)) > button:nth-child(9) { border-top-color: #9333ea; }
+
+/* التجاوب مع الشاشات المتوسطة والصغيرة */
+@media (max-width: 1024px) {
   div:has(> div:nth-child(5)):not(:has(button)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   div:has(> button:nth-child(9)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   div:has(> div:nth-child(5)):not(:has(button)),
   div:has(> button:nth-child(9)) {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
   }
 }
