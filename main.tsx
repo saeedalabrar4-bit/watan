@@ -1,16 +1,6 @@
+import "./styles.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
-import * as DashboardModule from "./dashboard";
-if (typeof document !== "undefined" && !document.getElementById("tw-cdn")) {
-  const tw = document.createElement("script");
-  tw.id = "tw-cdn";
-  tw.src = "https://tailwindcss.com";
-  document.head.appendChild(tw);
-
-  const font = document.createElement("link");
-  font.rel = "stylesheet";
-  font.href = "https://googleapis.com";
-  document.head.appendChild(font);
 }
 
 const App: React.ComponentType<any> =
