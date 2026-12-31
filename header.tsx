@@ -1,4 +1,4 @@
-import Image from 'next/image src={new URL("./moe-ministry logo.png", import.meta.url).href}
+import Image from './next-image';
 import { FileDown, FileSpreadsheet, Loader2, Minimize2, MonitorPlay, PencilLine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -26,7 +26,7 @@ export function DashboardHeader({
         <div className="flex items-center gap-4">
           <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card p-1 md:size-20">
             <Image
-      src={moeLogo}
+      src={new URL("./moe-ministry-logo.png", import.meta.url).href}
               alt="شعار وزارة التعليم - سلطنة عُمان"
               width={160}
               height={160}
