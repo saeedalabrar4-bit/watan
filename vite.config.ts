@@ -4,10 +4,14 @@ import path from "path";
 
 export default defineConfig({
   base: "/watan/",
-  plugins: [react()],
-  resolve: {
-    alias: [
-      {
+  plugins: import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  base: "./",
+  plugins: [react(), tailwindcss()],
+});
         find: "next/image",
         replacement: path.resolve(__dirname, "./next-image.tsx"),
       },
